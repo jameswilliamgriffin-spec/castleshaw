@@ -22,7 +22,6 @@ const REGISTRY = {
   'activities/': activities.Hub,
   'activities/adventure-on-land/': activities.Land,
   'activities/adventure-on-water/': activities.Water,
-  'activities/bushcraft/': activities.Bushcraft,
   'activities/environmental-education/': activities.Environment,
   'activities/roman-history/': activities.History,
   'activities/team-building/': activities.Team,

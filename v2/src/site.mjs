@@ -10,7 +10,6 @@ export const SECTIONS = [
     children: [
       { key: 'land', title: 'Adventure on land', path: 'activities/adventure-on-land/' },
       { key: 'water', title: 'Adventure on water', path: 'activities/adventure-on-water/' },
-      { key: 'bushcraft', title: 'Bushcraft', path: 'activities/bushcraft/' },
       { key: 'environment', title: 'Environmental education', path: 'activities/environmental-education/' },
       { key: 'history-days', title: 'Roman and local history', path: 'activities/roman-history/' },
       { key: 'team', title: 'Team building', path: 'activities/team-building/' },
@@ -102,7 +101,6 @@ export const PRELOAD = {
   'activities/': { photo: 'shared/images/site/water-canoe-reflect.jpg' },
   'activities/adventure-on-land/': { photo: 'shared/images/site/land-ghyll-waterfall.jpg' },
   'activities/adventure-on-water/': { photo: 'shared/images/site/water-kayak-green.jpg' },
-  'activities/bushcraft/': { photo: 'shared/images/bushcraft-marshmallows.jpg' },
   'activities/environmental-education/': { photo: 'shared/images/site/env-stream.jpg' },
   'activities/plan-your-visit/': { photo: 'shared/images/site/bring-muddy.jpg' },
   'activities/roman-history/': { photo: 'shared/images/site/roman-shields.jpg' },
@@ -117,9 +115,8 @@ export const PRELOAD = {
 
 export const DESCRIPTIONS = {
   'activities/': 'Adventurous activities, environmental education, bushcraft, Roman history and team building days for schools and groups at the Castleshaw Centre, Delph.',
-  'activities/adventure-on-land/': 'Ghyll scrambling, rock climbing, abseiling, caving, hill walking and orienteering in the South Pennines.',
+  'activities/adventure-on-land/': 'Ghyll scrambling, rock climbing, abseiling, caving, hill walking, orienteering and bushcraft in the South Pennines.',
   'activities/adventure-on-water/': 'Kayaking, canoeing, rafted canoeing, raft building and stand up paddleboarding on Pennine reservoir water.',
-  'activities/bushcraft/': 'Shelter building, fire lighting and campcraft with qualified bushcraft instructors.',
   'activities/environmental-education/': 'Primary science and geography days and secondary field studies in the Castleshaw Valley.',
   'activities/roman-history/': 'Roman fort days, the Industrial Revolution, Victorian Delph and local history trails.',
   'activities/team-building/': 'Team building for primary classes, secondary groups and adult away days.',

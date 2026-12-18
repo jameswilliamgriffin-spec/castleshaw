@@ -77,7 +77,7 @@ export function Training({ path }) {
             </TopicCard>
           ))}
         </div>
-        <p className="tother">We also run British Canoeing, Duke of Edinburgh expedition and Countryside Leader training: see <a href={href('courses-and-clubs/outdoor-awards/')}>outdoor awards</a>.</p>
+        <p className="tother">We also run Paddle UK, Duke of Edinburgh expedition and Countryside Leader training: see <a href={href('courses-and-clubs/outdoor-awards/')}>outdoor awards</a>.</p>
       </Band>
       <QuoteCta title="Training comes with the service" text="One free EVC place a year for every member establishment, and subsidised places on other courses." />
     </>
@@ -153,7 +153,7 @@ export function Landing({ path }) {
           <dl className="al-check-list">
             {CHECKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
           </dl>
-          <p>If a visit isn&rsquo;t ready yet, we send it back with clear advice on what to change and why. Most visits are approved once those changes are made.</p>
+          <p>If a visit isn&rsquo;t ready yet, we can help, with clear advice on what to change and why. Most visits are approved once those changes are made.</p>
         </Reveal>
       </Band>
 
@@ -182,7 +182,7 @@ export function Landing({ path }) {
           <p className="al-kicker al-kicker-light">Emergency support</p>
           <h2 id="sos-h">If something goes wrong on a visit, call us. Day or night.</h2>
           <a className="al-sos-num" style={LAND_TAP} href={INCIDENT_HREF} onClick={() => track('Phone tapped', { place: 'incident-band' })}>{INCIDENT}</a>
-          <p>An experienced adviser helps you manage the incident, contact families and deal with the media. For everyday advice in school hours, call <a href={PHONE_HREF}>{PHONE}</a>.</p>
+          <p>Our critical incident team helps you manage the incident, contact families and deal with the media. For everyday advice in school hours, call <a href={PHONE_HREF}>{PHONE}</a>.</p>
           <p>The line is staffed all year round, including the school holidays.</p>
         </Reveal>
       </section>
@@ -198,12 +198,12 @@ export function Landing({ path }) {
           <article className="al-person">
             <ShapedImage className="al-person-img" src={`${ROOT}shared/images/team/rod-steele.jpg`} alt="Rod Steele, smiling, holding a canoe paddle on a river" shape="blob-6" aspect="4/5" width={800} height={1000} pos="50% 30%" />
             <div><h3>Rod Steele</h3><p className="al-role">Senior tutor and adviser</p>
-              <ul><li>Institute for Outdoor Learning accredited practitioner</li><li>IOSH</li><li>Level 4 canoe and kayak coach</li><li>Mountain bike leader</li><li>Outdoor Education Advisers&rsquo; Panel member</li></ul></div>
+              <ul><li>Institute for Outdoor Learning accredited practitioner</li><li>IOSH</li><li>Level 4 canoe and kayak coach</li><li>Mountain Leader (Summer)</li><li>Rock Climbing Instructor</li><li>Mountain bike leader</li><li>Outdoor Education Advisers&rsquo; Panel member</li></ul></div>
           </article>
           <article className="al-person">
             <ShapedImage className="al-person-img" src={`${ROOT}shared/images/team/joseph-myhill.jpg`} alt="Joseph Myhill, smiling, in a red jacket and woolly hat outdoors" shape="blob-3" aspect="4/5" width={800} height={1000} pos="50% 30%" />
             <div><h3>Joseph Myhill</h3><p className="al-role">Centre manager and adviser</p>
-              <ul><li>Duke of Edinburgh&rsquo;s Award assessor and supervisor</li><li>Former DofE manager</li><li>Paddlesport leader</li><li>Outdoor Education Advisers&rsquo; Panel member</li></ul></div>
+              <ul><li>Duke of Edinburgh&rsquo;s Award assessor and supervisor</li><li>Former DofE manager</li><li>Paddlesport leader</li><li>Mountain Leader (Summer)</li><li>Rock Climbing Instructor</li><li>Outdoor Education Advisers&rsquo; Panel member</li></ul></div>
           </article>
           <figure className="al-inspect">
             <blockquote>&ldquo;Extraordinary.&rdquo;</blockquote>

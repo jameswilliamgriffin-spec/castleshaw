@@ -1086,6 +1086,15 @@
    960
   ]
  },
+ "shared/images/site/stay-activity-room.jpg": {
+  "h": 1186,
+  "w": 1600,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
  "shared/images/site/stay-building.jpg": {
   "h": 800,
   "w": 1066,
@@ -1158,6 +1167,15 @@
    960
   ]
  },
+ "shared/images/site/stay-lounge-3.jpg": {
+  "h": 1200,
+  "w": 1600,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
  "shared/images/site/stay-lounge.jpg": {
   "h": 800,
   "w": 1066,
@@ -1167,9 +1185,27 @@
    960
   ]
  },
+ "shared/images/site/stay-meeting-room.jpg": {
+  "h": 1186,
+  "w": 1600,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
  "shared/images/site/stay-snow.jpg": {
   "h": 800,
   "w": 1067,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
+ "shared/images/site/stay-sofas.jpg": {
+  "h": 1200,
+  "w": 1600,
   "widths": [
    480,
    720,

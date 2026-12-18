@@ -162,6 +162,16 @@
       "permanent": true
     },
     {
+      "source": "/activities/bushcraft",
+      "destination": "/activities/adventure-on-land/#bushcraft",
+      "permanent": true
+    },
+    {
+      "source": "/activities/bushcraft/",
+      "destination": "/activities/adventure-on-land/#bushcraft",
+      "permanent": true
+    },
+    {
       "source": "/about/news",
       "destination": "/news/",
       "permanent": true

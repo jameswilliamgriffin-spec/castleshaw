@@ -1,6 +1,9 @@
 // Courses and holiday clubs: for young people, families and outdoor leaders.
 import { PageTop, Band, SectionHead, Intro, Split, Ticks, TileLinks, ActivityList, Gallery, Quote, Quotes, Callout, CtaBand, Btn, TBC, img } from '../ui/inner/blocks'
-import { href, FACEBOOK } from '../data'
+import { href, FACEBOOK, EMAIL, PHONE, PHONE_HREF } from '../data'
+
+// Free Holiday Activities and Food (HAF) clubs are booked through eequ.
+const HAF_BOOKING = 'https://eequ.org/book/winter-haf-at-the-castleshaw-centre-with-castleshaw-centre-38062'
 
 const cc = (k) => href(`courses-and-clubs/${k}/`)
 
@@ -18,7 +21,7 @@ export function Hub({ path }) {
       <Band>
         <SectionHead eyebrow="Courses and clubs" title="What we run" />
         <TileLinks items={[
-          { title: 'Holiday clubs', href: cc('holiday-clubs'), img: img('club-smiles'), text: 'Free Holiday Activities and Food clubs for eligible Oldham families, and a paid summer club.' },
+          { title: 'Holiday clubs', href: cc('holiday-clubs'), img: img('club-smiles'), text: 'Free Holiday Activities and Food clubs for eligible Oldham families, and a paid summer club. For ages 9 to 12.' },
           { title: 'Activity courses', href: cc('activity-courses'), img: img('course-wall'), text: 'Short summer courses in canoeing, kayaking, climbing and more.' },
           { title: 'Outdoor awards and DofE', href: cc('outdoor-awards'), img: img('award-dofe-walk'), text: 'Duke of Edinburgh expeditions, paddlesport awards and leader training.' },
         ]} />
@@ -30,7 +33,7 @@ export function Hub({ path }) {
           { text: 'Thank you for taking our daughter on a wonderful kayaking adventure. These photos are truly super.', by: 'A parent, after the Summer Holiday Club' },
         ]} />
       </Band>
-      <CtaBand title="Ask about courses and clubs" text="For dates, places and booking forms, contact our office." />
+      <CtaBand title="Ask about courses and clubs" text={<>To see dates and book a free Holiday Activities and Food club, <a href={HAF_BOOKING} rel="noopener">book on eequ</a>. For all other dates, places and booking forms, contact our office.</>} />
     </>
   )
 }
@@ -42,7 +45,7 @@ export function Clubs({ path }) {
       <PageTop
         path={path}
         title="Holiday clubs"
-        lead="Days outdoors in the school holidays: kayaking, climbing, archery, bushcraft, the animals, and a proper lunch."
+        lead="Days outdoors in the school holidays: artificial caving, canoeing, kayaking, climbing, soft archery, bushcraft and orienteering."
         image={{ src: img('club-group'), alt: 'A group of children in helmets and buoyancy aids grinning up at the camera' }}
         actions={<a className="ib ib-ink" href={FACEBOOK} rel="noopener">Updates on Facebook</a>}
       />
@@ -52,12 +55,14 @@ export function Clubs({ path }) {
           <div className="icard">
             <h3>Holiday Activities and Food (HAF)</h3>
             <p>A fully funded programme for Oldham children who receive benefits-related free school meals. Activities, a healthy meal, and nothing to pay.</p>
-            <p><TBC>2026 dates, ages and how families book a place</TBC></p>
+            <p><strong>Ages 9 to 12.</strong></p>
+            <p>For dates and to book a place, <a href={HAF_BOOKING} rel="noopener">book on eequ</a>.</p>
           </div>
           <div className="icard">
             <h3>Summer holiday club</h3>
             <p>A paid club during the school summer holidays, open to all.</p>
-            <p><TBC>2026 dates, ages, daily price and how to book</TBC></p>
+            <p><strong>Ages 9 to 12.</strong></p>
+            <p>To book, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or ring <a href={PHONE_HREF}>{PHONE}</a>. Contact us for dates and prices.</p>
           </div>
         </div>
       </Band>
@@ -68,7 +73,6 @@ export function Clubs({ path }) {
           { src: img('club-girls'), alt: 'Children smiling on the hillside during a club day' },
           { src: img('club-smiles'), alt: 'Children laughing during an activity' },
           { src: img('water-kayak-kids'), alt: 'Children paddling sit-on-top kayaks' },
-          { src: img('animals-goats'), alt: 'Two goats at the centre' },
           { src: img('bushcraft-fire'), alt: 'Toasting marshmallows over a small fire' },
         ]} />
       </Band>
@@ -134,7 +138,7 @@ export function Awards({ path }) {
       <PageTop
         path={path}
         title="Outdoor awards and DofE"
-        lead="Duke of Edinburgh expedition training and support, paddlesport and climbing awards for young people, and leader training for adults."
+        lead="Duke of Edinburgh expedition support, paddlesport and climbing awards for young people, and leader training for adults."
         image={{ src: img('award-dofe-group'), alt: 'A Duke of Edinburgh group with rucksacks checking their route' }}
       />
       <Band id="dofe">
@@ -143,7 +147,7 @@ export function Awards({ path }) {
           <Ticks items={[
             <><strong>Expedition training packages.</strong> Usually a number of weekends, residential or not, leading to an assessed expedition.</>,
             <><strong>Training for group leaders</strong> in navigation, hill skills and campcraft, leading to nationally recognised awards.</>,
-            <><strong>Expedition support.</strong> Qualified staff to help supervise groups on practice and qualifying expeditions.</>,
+            <><strong>Expedition support.</strong> Qualified staff from an AALA-licensed provider to help supervise groups on practice and qualifying expeditions.</>,
             <><strong>A training base.</strong> Groups use the centre and camping field for expedition training, in and out of season.</>,
           ]} />
           <p>Many of our activities, such as kayaking and climbing, can count towards the Physical section, and our summer residentials can count towards the Residential section.</p>
@@ -154,18 +158,17 @@ export function Awards({ path }) {
           <p>Activities at Castleshaw can lead to nationally recognised awards and support school qualifications.</p>
         </Intro>
         <div className="cols cols-3">
-          <div className="icard"><h3>Paddlesport and climbing</h3><Ticks items={['British Canoeing Paddle Start, Discover and Explore', 'NICAS climbing awards']} /></div>
+          <div className="icard"><h3>Paddlesport and climbing</h3><Ticks items={['Paddle UK Paddle Start, Discover and Explore awards', 'NICAS climbing awards']} /></div>
           <div className="icard"><h3>GCSE PE</h3><p>Practical performance in canoeing, climbing, kayaking, mountain biking, orienteering and trekking.</p></div>
-          <div className="icard"><h3>BTEC and AQA</h3><Ticks items={['BTEC Public Services, Levels 2 and 3', 'BTEC Sport, Level 2: Outdoor and Adventurous Activities', 'AQA Unit Awards']} /></div>
+          <div className="icard"><h3>BTEC and AQA</h3><Ticks items={['BTEC Level 3 Sport and Outdoor Activities (2019): units C4, D4, 24, 25, 26 and 27', 'BTEC Level 2 Preparation for Public Services (2019): units 4 and 6', 'AQA Unit Awards']} /></div>
         </div>
-        <TBC block>Which qualification specifications are current, as the old site lists 2010 and 2011 BTEC units.</TBC>
       </Band>
       <Band id="leaders">
         <Intro heading="Training for leaders">
           <p>Some courses are open to all, while others need particular experience or registration with a national governing body first.</p>
-          <Ticks cols items={['First aid', 'Countryside Leader Award training', 'British Canoeing Paddlesport Safety and Rescue', 'Duke of Edinburgh expedition supervisor training', 'Outdoor Learning Cards training', 'MiDAS minibus assessments']} />
+          <Ticks cols items={['First aid', 'Oldham Countryside Leader Award assessment', 'Paddle UK Paddlesport Safety and Rescue', 'Outdoor Learning Cards training', 'MiDAS minibus assessments']} />
           <p>Training for school staff on planning and approving visits is part of our <a href={href('advice-and-guidance/training/')}>educational visits advice service</a>.</p>
-          <TBC block>Upcoming dates and prices for leader training.</TBC>
+          <p>Get in touch for dates and prices.</p>
         </Intro>
       </Band>
       <Band tone="sage" id="gallery">

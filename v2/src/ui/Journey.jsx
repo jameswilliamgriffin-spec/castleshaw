@@ -294,8 +294,8 @@ export default function Journey({ picks, toggle, onEnquire, msg, setMsg }) {
         <div className="j-block j-block-end" data-seg="6">
           <div className="j-panel j-contact" id="contact">
             <div className="j-contact-info">
-              <h2 className="j-h">Stay the night</h2>
-              <p>Self-catering accommodation, catering and venue hire for schools and groups. To book activities, residential visits or accommodation, ring us.</p>
+              <h2 className="j-h">How can we help?</h2>
+              <p>To book a visit or ask about any of our services, give us a call or send us a message.</p>
               <a className="j-tel" href={PHONE_HREF} data-cue="Call">{PHONE}</a>
               <p className="j-small">Waterworks Road, Delph, Oldham, OL3 5LZ. <a href={FACEBOOK} rel="noopener">Facebook</a></p>
             </div>

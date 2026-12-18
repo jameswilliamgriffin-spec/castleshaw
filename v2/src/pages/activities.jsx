@@ -6,14 +6,17 @@ import { href, PHONE, PHONE_HREF, AALA_COVERS } from '../data'
 const at = (k) => href(`activities/${k}/`)
 
 // The practical facts for an activity page, as one calm strip beside what to bring.
+// ages, length, price: what is still to confirm (shown as "To confirm"), or a confirmed answer
+// passed as JSX, e.g. length={<>Half or full day</>}.
+const tbcOr = (v) => (typeof v === 'string' ? <TBC>{v}</TBC> : v)
 function AtAGlance({ ages = 'Suitable ages', length = 'Session lengths (half or full day)', price = 'Prices', bring }) {
   return (
     <div className="glance-wrap">
       <h2 className="h2i glance-h">At a glance</h2>
       <dl className="glance">
-        <div><dt>Who it suits</dt><dd><TBC>{ages}</TBC></dd></div>
-        <div><dt>How long</dt><dd><TBC>{length}</TBC></dd></div>
-        <div><dt>Cost</dt><dd><TBC>{price}</TBC><p>Oldham schools may be covered by a Service Level Agreement. <a href={at('plan-your-visit') + '#booking'}>How booking works</a></p></dd></div>
+        <div><dt>Who it suits</dt><dd>{tbcOr(ages)}</dd></div>
+        <div><dt>How long</dt><dd>{tbcOr(length)}</dd></div>
+        <div><dt>Cost</dt><dd>{tbcOr(price)}<p>Oldham schools may be covered by a Service Level Agreement. <a href={at('plan-your-visit') + '#booking'}>How booking works</a></p></dd></div>
       </dl>
       {bring}
     </div>
@@ -34,11 +37,10 @@ export function Hub({ path }) {
       <Band>
         <SectionHead eyebrow="Activities and school visits" title="What you can do" />
         <TileLinks items={[
-          { title: 'Adventure on land', href: at('adventure-on-land'), img: img('land-ghyll-waterfall'), text: 'Ghyll scrambling, climbing, abseiling, caving, hill walking and orienteering.' },
+          { title: 'Adventure on land', href: at('adventure-on-land'), img: img('land-ghyll-waterfall'), text: 'Ghyll scrambling, climbing, abseiling, caving, hill walking, orienteering and bushcraft.' },
           { title: 'Adventure on water', href: at('adventure-on-water'), img: img('water-kayak-green'), text: 'Kayaking, canoeing, rafting and paddleboarding on reservoir water.' },
           { title: 'Environmental education', href: at('environmental-education'), img: img('env-stream'), text: 'Science and geography days and secondary field studies, outdoors.' },
           { title: 'Roman and local history', href: at('roman-history'), img: img('roman-formation'), text: 'A Roman fort down the lane, mills, weavers and Victorian Delph.' },
-          { title: 'Bushcraft', href: at('bushcraft'), img: img('bushcraft-fire'), text: 'Shelters, fires and campcraft.' },
           { title: 'Team building', href: at('team-building'), img: img('team-high-ropes'), text: 'For primary classes, secondary groups and adult away days.' },
         ]} />
       </Band>
@@ -92,21 +94,36 @@ export function Land({ path }) {
       <PageTop
         path={path}
         title="Adventure on land"
-        lead="Ghyll scrambling up Pennine streams, climbing on our tower and local crags, caving, hill walking and orienteering. Every session is led by staff who hold National Governing Body awards in the activity."
+        lead="Ghyll scrambling up Pennine streams, climbing on local crags, caving, hill walking, orienteering and bushcraft. Every session is led by staff who hold National Governing Body awards in the activity."
         image={{ src: img('land-ghyll-waterfall'), alt: 'A group in red waterproofs and helmets on the rocks beside a moorland waterfall' }}
       />
       <Band>
         <SectionHead eyebrow="Adventure on land" title="What you can do" />
         <ActivityList items={[
-          { name: 'Ghyll scrambling', img: img('land-ghyll-2'), text: 'Climbing up the bed of a moorland stream, through pools and over boulders. You will get wet. Inspectors who watched a session at Dovestone Reservoir called it "an excellent session with a good mix of adventure allied to educational content".' },
-          { name: 'Rock climbing', img: img('land-climb-crag'), text: 'On our climbing tower, built in 2007, and on local gritstone for groups ready for real rock.' },
+          { name: 'Ghyll scrambling', img: img('sec-ghyll'), text: 'Climbing up the bed of a moorland stream, through pools and over boulders. You will get wet. Inspectors who watched a session at Dovestone Reservoir called it "an excellent session with a good mix of adventure allied to educational content".' },
+          { name: 'Rock climbing', img: img('land-climb-crag'), text: 'On our climbing tower, which is being rebuilt and reopens soon, and on local gritstone for groups ready for real rock.' },
           { name: 'Abseiling', img: img('land-abseil-2'), text: 'Stepping backwards over the edge, roped and guided by an instructor.' },
-          { name: 'Caving', img: img('land-caving'), text: 'Our artificial caving system, built in 2011: crawls, squeezes and darkness, without the hazards of a real cave.' },
+          { name: 'Caving', img: img('land-caving'), text: 'Our artificial caving system: crawls, squeezes and darkness, without the hazards of a real cave.' },
           { name: 'Hill walking', img: img('land-obelisk-walk'), text: 'Routes from the centre onto the moors, from gentle valley walks to longer days on the Pennine tops.' },
           { name: 'Orienteering', img: img('land-orienteer'), text: 'From a first look at maps for the youngest groups to compass courses and grid references. An LOtC inspector said our orienteering "set a distinct standard", including the use of IT with Year 1.' },
-          { name: 'Mountain biking', img: img('sec-bike'), text: 'Local lanes and bridleways for older groups, including as part of GCSE PE practical assessment.' },
           { name: 'High ropes and initiative tasks', img: img('team-high-ropes'), text: 'Often part of a team building day: problems to solve together, some of them off the ground.', },
         ]} />
+      </Band>
+      <Band tone="sage" id="bushcraft">
+        <SectionHead eyebrow="Adventure on land" title="Bushcraft">
+          <p>Shelters, fires and something toasted on a stick. Bushcraft at Castleshaw is hands-on, outdoors and usually a little smoky.</p>
+        </SectionHead>
+        <ActivityList items={[
+          { name: 'Shelter building', img: img('bushcraft-tipi'), alt: 'A tipi shelter in the grounds', text: 'Working out how to stay dry with what the woods provide.' },
+          { name: 'Fire lighting and cooking', img: img('team-chiron'), alt: 'An instructor blowing a tinder bundle into flame', text: 'Lighting a fire safely, keeping it going, and cooking on it.' },
+          { name: 'Campcraft', img: img('award-dofe-camp'), text: 'Pitching tents and setting up camp, a natural first step towards Duke of Edinburgh expeditions.' },
+          { name: 'Woodland skills', img: img('bushcraft-tools'), text: 'Working with natural materials. We also run woodland skills training for adults.' },
+        ]} />
+        <Callout title="Qualified bushcraft instructors" tone="sky">
+          <p>Our tutor Matt completed his NCFE Level 2 Bushcraft Instructor Award in 2023, and with Chiron leads bushcraft sessions for school groups, youth groups and our holiday clubs.</p>
+          <p><SqLink href={href('about/') + '#our-team'}>Meet the team</SqLink></p>
+        </Callout>
+        <TBC block>The full bushcraft programme.</TBC>
       </Band>
       <Band tone="sky">
         <Split image={{ src: img('land-climbing-wall'), alt: 'A smiling climber in a red helmet on the climbing wall' }} heading="Safe, and still adventurous">
@@ -116,7 +133,7 @@ export function Land({ path }) {
         </Split>
       </Band>
       <Band>
-        <AtAGlance ages="Suitable ages for each activity" bring={
+        <AtAGlance ages="Suitable ages for each activity (activity and ages chart)" length={<p>Half or full day for every activity except ghyll scrambling.</p>} price={<p>Contact us for a price.</p>} bring={
           <Callout title="What to bring">
             <p>We provide all the specialist kit: helmets, harnesses, waterproofs and wellies. Bring old clothes, a warm layer and a full change of clothes. <a href={at('plan-your-visit') + '#what-to-bring'}>Full kit lists</a></p>
           </Callout>
@@ -168,8 +185,7 @@ export function Water({ path }) {
       <Band>
         <AtAGlance ages="Suitable ages" bring={
           <div>
-            <Callout title="Paddlesport awards" tone="sky"><p>Groups can work towards British Canoeing awards, from Paddle Start to Discover and Explore. <a href={href('courses-and-clubs/outdoor-awards/')}>Outdoor awards</a></p></Callout>
-            <Callout title="Where we paddle" tone="sky"><p><TBC>Which reservoirs and rivers are used for each activity</TBC></p></Callout>
+            <Callout title="Paddlesport awards" tone="sky"><p>Groups can work towards Paddle UK awards, from Paddle Start to Discover and Explore. <a href={href('courses-and-clubs/outdoor-awards/')}>Outdoor awards</a></p></Callout>
           </div>
         } />
       </Band>
@@ -179,43 +195,6 @@ export function Water({ path }) {
       </Band>
       <AdviceNote />
       <CtaBand title="Book a day on the water" />
-    </>
-  )
-}
-
-/* ------------------------------------------------------------------ bushcraft */
-export function Bushcraft({ path }) {
-  return (
-    <>
-      <PageTop
-        path={path}
-        title="Bushcraft"
-        lead="Shelters, fires and something toasted on a stick. Bushcraft at Castleshaw is hands-on, outdoors and usually a little smoky."
-        image={{ src: shared('bushcraft-marshmallows'), alt: 'Hands holding hazel sticks with marshmallows over a small fire in a metal stove' }}
-      />
-      <Band>
-        <SectionHead eyebrow="Bushcraft" title="What you can do" />
-        <ActivityList items={[
-          { name: 'Shelter building', img: img('bushcraft-tipi'), alt: 'A tipi shelter in the grounds', text: 'Working out how to stay dry with what the woods provide.' },
-          { name: 'Fire lighting and cooking', img: img('team-chiron'), alt: 'An instructor blowing a tinder bundle into flame', text: 'Lighting a fire safely, keeping it going, and cooking on it.' },
-          { name: 'Campcraft', img: img('award-dofe-camp'), text: 'Pitching tents and setting up camp, a natural first step towards Duke of Edinburgh expeditions.' },
-          { name: 'Woodland skills', img: img('bushcraft-tools'), text: 'Working with natural materials. We also run woodland skills training for adults.' },
-        ]} />
-      </Band>
-      <ImageBreak slot="activities-bushcraft-break" />
-      <Band tone="sage">
-        <AtAGlance ages="Suitable ages" bring={
-          <div>
-            <Callout title="Qualified bushcraft instructors" tone="sky">
-              <p>Our tutor Matt completed his NCFE Level 2 Bushcraft Instructor Award in 2023, and with Chiron leads bushcraft sessions for school groups, youth groups and our holiday clubs.</p>
-              <p><SqLink href={href('about/') + '#our-team'}>Meet the team</SqLink></p>
-            </Callout>
-            <TBC block>The full bushcraft programme.</TBC>
-          </div>
-        } />
-      </Band>
-      <AdviceNote />
-      <CtaBand title="Add bushcraft to your visit" />
     </>
   )
 }
@@ -241,7 +220,7 @@ export function Environment({ path }) {
           <TopicCard title="Countryside adventures" open><p>For Reception and Year 1: the sights, sounds and smells of the countryside, in safety.</p><Ticks items={['Meet the centre’s animals', 'Observe farm animals nearby', 'Discover animal homes', 'Explore plants and trees', 'Investigate minibeasts']} /></TopicCard>
           <TopicCard title="Life processes and living things"><p>At KS1, observing the local environment, with games to reinforce life cycles, parts of a plant and simple classification.</p><p>At KS2, day courses on any of the topics below, or a combination.</p></TopicCard>
           <TopicCard title="Green plants"><p>Plant life cycles through field study, photosynthesis and reproduction through games and working models, and identifying trees in detail to earn a tree passport.</p></TopicCard>
-          <TopicCard title="Water habitats"><p>Pond and stream dipping, adaptations, and identification using keys. Compare a stream with a pond, or study pollution by comparing a Castleshaw stream with the River Tame below Delph.</p></TopicCard>
+          <TopicCard title="Water habitats"><p>Pond and stream dipping, adaptations, and identification using keys. Compare a stream with a pond, consider water quality and indicator species, or compare a stream in the upper Mersey catchment with the River Tame below Delph.</p></TopicCard>
           <TopicCard title="Land habitats"><p>Migration, hibernation and populations depending on the season, food chains and webs, and finding and classifying minibeasts. Combines well with water habitats.</p></TopicCard>
           <TopicCard title="Materials"><p>The variety of natural materials in the Castleshaw Valley, and how they can be used.</p></TopicCard>
         </div>
@@ -426,19 +405,19 @@ export function Plan({ path }) {
 
       <Band id="booking">
         <SectionHead title="Booking a visit">
-          <p>Book activities a term in advance if you can, although short-notice bookings are sometimes possible.</p>
+          <p>Book activities at least a term in advance if you can, although short-notice bookings are sometimes possible.</p>
         </SectionHead>
         <div className="cols cols-2">
           <div className="icard">
             <h3>Oldham schools</h3>
-            <p>Oldham local authority schools can take out a Service Level Agreement for a package of Outdoor and Environmental Education services, or book services individually. Local academies can take out similar agreements.</p>
-            <p>Each year schools receive a letter reminding them to book for the following academic year. To avoid missing out, book when you get the reminder.</p>
+            <p>Oldham local authority schools can take out a Service Level Agreement for a package of Outdoor and Environmental Education services at reduced rates, or book services individually. Local academies can take out similar agreements.</p>
+            <p>Contact us to book a visit or to discuss a Service Level Agreement.</p>
           </div>
           <div className="icard">
             <h3>Schools outside Oldham and other organisations</h3>
             <p>Call or email us to talk through what you need. Once a programme is agreed, we email the group leader a quotation and booking form.</p>
           </div>
-          <TBC block>Prices for day visits and residentials, and what the Oldham schools Outdoor and Environmental Education agreement includes.</TBC>
+          <p>Contact us for our prices and the details of the Oldham schools Outdoor and Environmental Education agreement.</p>
           <Callout title="Planning a trip somewhere else?" tone="sky"><p>Our advisers can sign off educational visits to anywhere, not just Castleshaw. <a href={href('advice-and-guidance/')}>Educational visits advice and guidance</a></p></Callout>
         </div>
       </Band>
@@ -447,7 +426,6 @@ export function Plan({ path }) {
         <Intro heading="Information for group leaders">
           <p>We email the relevant guides when you book, and you can ask for them earlier if you need to:</p>
           <Ticks items={['Guide for Oldham teachers and Integrated Youth Service staff', 'Leaders’ guide', 'Welcome pack', 'Centre plan, fire exits and alarm points']} />
-          <Downloads items={[{ title: 'Centre plan with fire exits and alarm points', href: OLD + 'centre_plan_with_fire_exits_and_alarm_points_2019.pdf', meta: 'PDF, 270 KB' }]} />
         </Intro>
         <div className="cols cols-2">
           <div className="icard"><h3>Insurance</h3><p>The service is covered by the Council&rsquo;s Public Liability and Employer&rsquo;s Liability policies. These don&rsquo;t cover loss of personal items, or provide compensation for injury except in cases of negligence. The organiser should take out additional personal insurance for group leaders and participants.</p></div>
@@ -489,9 +467,7 @@ export function Plan({ path }) {
           <Callout title="Useful links" tone="sage">
             <LinkList items={[
               { title: 'Field Studies Council', href: 'https://www.field-studies-council.org/resources/', text: 'Resources for fieldwork' },
-              { title: 'OPAL identification guides', href: 'https://www.opalexplorenature.org/identification', text: 'Downloadable ID guides for all kinds of living things' },
               { title: 'Moors for the Future', href: 'https://www.moorsforthefuture.org.uk/get-involved/teachers-and-educators', text: 'A teachers’ pack on the local moorland environment' },
-              { title: 'The Pond Pack', href: 'https://www.arguk.org/info-advice/educational-resources/ks1-ks2-resources/222-the-pond-pack/file', text: 'KS1 and KS2 resources on ponds and pond life' },
               { title: 'Tree Tools for Schools', href: 'http://www.treetoolsforschools.org.uk/categorymenu/?cat=activities', text: 'Ideas and resources for primary and secondary' },
               { title: 'Science and Plants for Schools', href: 'http://www.saps.org.uk/primary', text: 'Plant life cycles and classification' },
               { title: 'Canal and River Trust Explorers', href: 'https://canalrivertrust.org.uk/explorers', text: 'Rivers, canal history, recreation and safety' },

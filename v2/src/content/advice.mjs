@@ -36,7 +36,7 @@ export const FAQ = [
   { q: 'Who can join?', a: 'Any school, college, academy or youth service, in Oldham or beyond.' },
   { q: 'Do we need Evolve already?', a: 'No. Evolve comes with the service. We set up your establishment and train your users.' },
   { q: 'How long does approval take?', a: 'We review visit forms within 10 working days, and usually sooner. Adventurous activities, residentials and overseas visits need our approval, so submit them in good time.' },
-  { q: 'What happens if a visit isn’t approved?', a: 'We send it back with clear advice on what to change and why, and we’re happy to talk it through. Most visits are approved once the changes are made.' },
+  { q: 'What happens if a visit isn’t approved?', a: 'We can help, with clear advice on what to change and why, and we’re happy to talk it through. Most visits are approved once the changes are made.' },
   { q: 'Do you only approve visits to Castleshaw?', a: 'No. We advise on and approve visits anywhere, from a local museum to an overseas expedition.' },
   { q: 'Can you train our staff at our school?', a: 'Yes. Visit Leader training and minibus driver theory can run at your school, and other courses can be arranged for groups.' },
   { q: 'What happens out of hours?', a: 'Our critical incident line is for emergencies on a visit, day or night, all year round, including the school holidays. For everyday advice, call the advice line in school hours.' },

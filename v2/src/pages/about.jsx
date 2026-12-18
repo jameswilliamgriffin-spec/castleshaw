@@ -63,12 +63,15 @@ export function Hub({ path }) {
             <h3>Address</h3>
             <address className="addr">The Castleshaw Centre<br />{ADDRESS.join(', ')}</address>
             <p>what3words: <a href={`https://what3words.com/${W3W}`} rel="noopener">///{W3W}</a></p>
-            <p>We are handy for groups from Manchester, Rochdale, Tameside, Huddersfield and Leeds.</p>
+            <p>We are handy for groups from Manchester, Rochdale, Tameside, Bury and Kirklees.</p>
             <p><a className="ib ib-ink" href={MAPS} rel="noopener">Open in maps</a></p>
           </div>
           <div className="icard">
             <h3>Getting here</h3>
-            <TBC block>Directions from the M62 and from Oldham, coach access and the drop-off point, parking, and the nearest bus and train stops.</TBC>
+            <p><strong>Coaches and large vehicles</strong> should come from Oldham along Huddersfield Road, then turn onto Waterworks Road: it is the second left after Delph Cricket Club. Coming the other way, from Marsden, the right turn onto Waterworks Road is too sharp for large vehicles.</p>
+            <p><strong>Parking.</strong> There is space for coaches to turn and park next to the centre. Car parking is free at the centre and in the public car park next door.</p>
+            <p><strong>By bus</strong>, head to Delph. From there it is a 30-minute walk on footpaths and boardwalks: a lovely route, but it can be muddy and there are a stile or two to climb. A taxi from Delph takes five minutes.</p>
+            <p><strong>By train</strong>, go to Greenfield or Marsden. The centre is a ten-minute taxi ride from either station.</p>
           </div>
         </div>
       </Band>
@@ -81,7 +84,7 @@ export function Hub({ path }) {
           <div className="icard"><h3>Castleshaw Roman Fort</h3><p>The remains of the fort are a short walk from the centre. There are information boards at the site, and more from the Friends of Castleshaw Roman Forts.</p><p><a href="http://www.castleshawarchaeology.co.uk/" rel="noopener">Castleshaw archaeology</a></p></div>
           <div className="icard"><h3>The Castleshaw Quest</h3><p>An adventure walk for younger walkers around the lower Castleshaw reservoir.</p></div>
           <div className="icard"><h3>The Saddleworth Walk</h3><p>For the more adventurous, a 10 to 12km walk from Delph, through the centre&rsquo;s grounds, up to the top of the Pennines and down into the Diggle valley. It isn&rsquo;t quite circular: allow 2km back to Delph along the Delph Donkey bridleway or through Dobcross.</p><p><a href="https://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf" rel="noopener">Route guide (Discovering Britain)</a></p></div>
-          <div className="icard"><h3>The Oldham Way</h3><p>A waymarked trail of about 40 miles around the borough. A version of it is used for the Oldham Way Ultra, which starts and finishes at the centre.</p></div>
+          <div className="icard"><h3>The Oldham Way</h3><p>A waymarked trail of about 40 miles around the borough.</p><p><a href="https://www.oldham.gov.uk/homepage/1537/oldham_way_walks" rel="noopener">Oldham Way walks (Oldham Council)</a></p></div>
           <div className="icard"><h3>Pennine Bridleway and the Diggle Jiggle</h3><p>A 17km mountain bike route on local lanes and bridleways, including the Pennine Bridleway through the Castleshaw Valley.</p><p><a href="http://www.nationaltrail.co.uk/pennine-bridleway/route/try-trail-bike-diggle-jiggle" rel="noopener">Diggle Jiggle (National Trail)</a></p></div>
           <div className="icard"><h3>Dovestone Reservoir</h3><p>A few miles away, and now managed by the RSPB. A favourite for walks and wildlife.</p><p><a href="https://www.rspb.org.uk/days-out/reserves/dove-stone" rel="noopener">Dove Stone (RSPB)</a></p></div>
         </div>

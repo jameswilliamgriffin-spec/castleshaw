@@ -74,7 +74,7 @@ export default function Activities({ picks, toggle }) {
     <section className="acts" id="activities" ref={root} aria-labelledby="acts-h" style={{ '--tint': a.tint, '--ac': a.accent, '--acOn': a.on }}>
       <div className="acts-tints" aria-hidden="true">{AREAS.map((x, i) => <i key={x.id} style={{ background: x.tint }} className={i === cur ? 'on' : ''} />)}</div>
       <div className="acts-head">
-        <h2 id="acts-h" className="h2">Six ways<br />to spend a day</h2>
+        <h2 id="acts-h" className="h2">Five ways<br />to spend a day</h2>
         <div className="acts-nav">
           <ul className="acts-legend" ref={legend} aria-label="Activity areas">
             {AREAS.map((x, i) => (

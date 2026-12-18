@@ -31,19 +31,13 @@ export const AREAS = [
     id: 'land', page: 'activities/adventure-on-land/', title: 'Adventures on land', short: 'Land',
     img: ROOT + 'shared/images/land-ghyll.jpg', pos: '50% 40%',
     accent: '#8dba08', on: '#14221a', tint: '#dbe9a8',
-    text: 'Ghyll scrambling up Pennine streams, climbing, trekking and orienteering. Real hills, proper kit, and a team who know every wet rock.',
+    text: 'Ghyll scrambling up Pennine streams, climbing, trekking, orienteering and bushcraft. Real hills, proper kit, and a team who know every wet rock.',
   },
   {
     id: 'water', page: 'activities/adventure-on-water/', title: 'Adventures in the water', short: 'Water',
     img: ROOT + 'shared/images/water-consent.jpg', pos: '50% 45%',
     accent: '#0480bc', on: '#ffffff', tint: '#bfe4f7',
     text: 'Kayaking and canoeing on reservoir water. Wet suits, buoyancy aids, and a fair chance of getting wet whichever way up you finish.',
-  },
-  {
-    id: 'bushcraft', page: 'activities/bushcraft/', title: 'Bushcraft', short: 'Bushcraft',
-    img: ROOT + 'shared/images/bushcraft-marshmallows.jpg', pos: '50% 50%',
-    accent: '#e5832c', on: '#14221a', tint: '#f6d9b6',
-    text: 'Light a fire, keep it going, and toast something over it. Sticks, knots and shelter-building for anyone who likes mud on their knees.',
   },
   {
     id: 'environment', page: 'activities/environmental-education/', title: 'Environmental Education', short: 'Environment',
@@ -81,10 +75,10 @@ export const LENGTH = [
   ['nights', 'A residential stay'],
 ]
 export const BY_AGE = {
-  early: ['environment', 'bushcraft', 'roman', 'land'],
+  early: ['environment', 'roman', 'land'],
   primary: ['roman', 'land', 'environment', 'water'],
-  secondary: ['land', 'water', 'bushcraft'],
-  mixed: ['land', 'water', 'bushcraft', 'environment'],
+  secondary: ['land', 'water', 'environment'],
+  mixed: ['land', 'water', 'environment'],
 }
 
 // Real words from the Testimonials and Accreditation pages

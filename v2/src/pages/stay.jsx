@@ -1,5 +1,5 @@
 // Stay and hire: the centre building for residential groups and self-programming groups.
-import { PageTop, Band, SectionHead, Split, Ticks, Ledger, Gallery, Facilities, Quotes, Downloads, Callout, CtaBand, Btn, img, OLD, ImageBreak } from '../ui/inner/blocks'
+import { PageTop, Band, SectionHead, Split, Ticks, Ledger, Gallery, Facilities, Quotes, Callout, CtaBand, Btn, img, ImageBreak } from '../ui/inner/blocks'
 import { href, CONTACT } from '../data'
 
 export function Stay({ path }) {
@@ -16,9 +16,9 @@ export function Stay({ path }) {
         <SectionHead eyebrow="Stay and hire" title="At a glance" />
         <Ledger items={[
           ['38', 'beds in rooms sleeping 2 to 6'],
-          ['17', 'people minimum for accommodation-only bookings'],
           ['1', 'yurt classroom, plus a camping field'],
-          ['6', 'kinds of animals to meet, from goats to geese'],
+          ['2', 'pygmy goats, Billy and Alderman (Manny)'],
+          ['1', 'adventure trail and a large car park'],
         ]} />
       </Band>
 
@@ -31,7 +31,7 @@ export function Stay({ path }) {
           </div>
           <div className="icard">
             <h3>Accommodation only</h3>
-            <p>Groups can also book the building to run their own programme. The minimum booking is 17 people, and our staff can add activities by arrangement.</p>
+            <p>Groups can also book the building to run their own programme. The minimum booking is 17 people, and our staff can add activities by arrangement. If fewer people stay, we charge for 17 at our lowest applicable rate.</p>
             <p>Running clubs, youth groups and community organisations use it this way, from the Manchester Hash House Harriers to The Proud Trust.</p>
           </div>
         </div>
@@ -60,14 +60,13 @@ export function Stay({ path }) {
           ]} />
         </Split>
         <Gallery images={[
-          { src: img('stay-dorm'), alt: 'A bedroom with a hand-painted mural on the wall' },
-          { src: img('stay-dining'), alt: 'The dining room, with tables and red chairs' },
-          { src: img('stay-kitchen'), alt: 'The self-catering kitchen' },
+          { src: img('stay-sofas'), alt: 'The lounge, with blue sofas around the walls and a large screen' },
+          { src: img('stay-lounge-3'), alt: 'A sitting area with blue sofas, beside posters about the centre’s history' },
+          { src: img('stay-activity-room'), alt: 'A room with tables, red chairs and folding tables stacked by the wall' },
+          { src: img('stay-meeting-room'), alt: 'A meeting room with rows of chairs facing a screen' },
           { src: img('stay-classroom'), alt: 'The classroom with tables and a whiteboard' },
-          { src: img('stay-lounge'), alt: 'A sitting area with sofas and a projector screen' },
-          { src: img('arch-yurt'), alt: 'Groups on the field beside the yurt' },
+          { src: img('stay-kitchen'), alt: 'The self-catering kitchen' },
           { src: img('stay-bunks'), alt: 'Bunk beds in one of the bedrooms' },
-          { src: img('stay-snow'), alt: 'Snow on the moors above the valley, seen past holly on the centre\u2019s fence' },
         ]} />
       </Band>
 
@@ -85,7 +84,6 @@ export function Stay({ path }) {
         </div>
         <Callout title="Before you arrive" tone="sky">
           <p>We send a welcome pack and a centre plan when you book. <a href={href('activities/plan-your-visit/') + '#what-to-bring'}>Residential kit list</a></p>
-          <Downloads items={[{ title: 'Centre plan with fire exits and alarm points', href: OLD + 'centre_plan_with_fire_exits_and_alarm_points_2019.pdf', meta: 'PDF, 270 KB' }]} />
         </Callout>
       </Band>
 
